@@ -1,8 +1,8 @@
 ﻿using UnityEngine;
 
-namespace Project.Code
+namespace Project.Code.Characters
 {
-    public class Enemy : MonoBehaviour
+    public class Enemy : Character
     {
         public Player Player;
         public float DistanceDamage = 0.5f, Cooldown = 1;
