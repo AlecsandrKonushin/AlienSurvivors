@@ -4,9 +4,6 @@ namespace Project.Code.Characters
 {
     public class Player : Character
     {
-        [SerializeField] private int _damage = 10;
-        [SerializeField] private Enemy _enemy;
-        
         private void Update()
         {
             Move();
@@ -27,7 +24,7 @@ namespace Project.Code.Characters
         {
             if (Input.GetMouseButtonDown(0))
             {
-                _enemy.Damage(_damage);
+                _attackComponent.Attack();
             }
         }
     }

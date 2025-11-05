@@ -1,17 +1,24 @@
-﻿using UnityEngine;
+﻿using Project.Code.Characters.Components;
+using UnityEngine;
 
 namespace Project.Code.Characters
 {
-    public class Character : MonoBehaviour
+    [RequireComponent(typeof(AttackComponent))]
+    public abstract class Character : MonoBehaviour
     {
+        [SerializeField] protected Character _target;
         [SerializeField] protected int _health = 100;
 
-        protected int _currentHealth;
+        protected AttackComponent _attackComponent;
         
-        private bool _isDeath;
+        protected int _currentHealth;
+        protected bool _isDeath;
         
         private void Start()
         {
+            _attackComponent = GetComponent<AttackComponent>();
+            _attackComponent.SetTarget(_target);
+            
             _currentHealth = _health;
         }
         

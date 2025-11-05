@@ -4,26 +4,25 @@ namespace Project.Code.Characters
 {
     public class Enemy : Character
     {
-        public Player Player;
-        public float DistanceDamage = 0.5f, Cooldown = 1;
-        public int Damage = 35;
-
-        private float _currentCooldown;
-
+        [SerializeField] private float DistanceDamage = 0.5f;
+        
         private void Update()
         {
-            Vector3 targetPosition = Player.transform.position;
+            if (_isDeath)
+            {
+                return;
+            }
+            
+            Vector3 targetPosition = _target.transform.position;
 
             if (IsCanAttack(targetPosition))
             {
-                Attack();
+                _attackComponent.Attack();
             }
             else
             {
                 Move(targetPosition);
             }
-
-            ReduceCooldown();
         }
 
         private bool IsCanAttack(Vector3 targetPosition)
@@ -34,23 +33,6 @@ namespace Project.Code.Characters
         private void Move(Vector3 targetPosition)
         {
             transform.position = Vector3.MoveTowards(transform.position, targetPosition, 2.5f * Time.deltaTime);
-        }
-
-        private void Attack()
-        {
-            if (_currentCooldown <= 0)
-            {
-                Player.Damage(Damage);
-                _currentCooldown = Cooldown;
-            }
-        }
-
-        private void ReduceCooldown()
-        {
-            if (_currentCooldown > 0)
-            {
-                _currentCooldown -= Time.deltaTime;
-            }
         }
     }
 }
